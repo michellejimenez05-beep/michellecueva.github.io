@@ -641,23 +641,26 @@ tr:last-child td {
   .nav-links.open {
     display: flex;
   }
-/* About Me Profile Photo */
+/* About Me Profile Photo (Centered) */
 .about-profile-row {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 1.35rem;
+  text-align: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .about-avatar {
-  width: 132px;
-  height: 132px;
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 15%;
   border: 3px solid var(--accent);
   box-shadow: 0 8px 24px rgba(2, 132, 199, 0.25);
   flex-shrink: 0;
+  margin: 0 auto;
 }
 
 .about-profile-row h2 {
@@ -665,13 +668,8 @@ tr:last-child td {
 }
 
 @media (max-width: 600px) {
-  .about-profile-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
   .about-avatar {
-    width: 112px;
-    height: 112px;
+    width: 116px;
+    height: 116px;
   }
 }
