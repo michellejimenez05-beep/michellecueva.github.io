@@ -1,649 +1,407 @@
-import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import profileAssetJson from "../assets/michelle-cueva-profile.asset.json?raw";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michelle Cueva | Technical &amp; Local SEO Specialist</title>
+  <meta name="description" content="Portfolio of Michelle Cueva, Search Engine Optimization Specialist with 10+ years of experience in technical audits, local SEO, JSON-LD schema markup, and content strategy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 
-const profileAsset = JSON.parse(profileAssetJson) as { url: string };
-
-type PortfolioCategory = "all" | "technical" | "analytics" | "content";
-type SchemaKey = "legal" | "medical" | "local";
-
-const portfolioItems: {
-  category: Exclude<PortfolioCategory, "all">;
-  tag: string;
-  title: string;
-  description: string;
-  href: string;
-  linkText: string;
-}[] = [
+  <!-- Portfolio Person Schema -->
+  <script type="application/ld+json">
   {
-    category: "technical",
-    tag: "Technical Audit",
-    title: "Comprehensive Screaming Frog Site Audit",
-    description:
-      "A full-site crawl audit for Dr. Tracey Downtown Dental in Calgary, covering HTTPS, redirects, metadata, headings, image compression, and schema gaps.",
-    href: "https://docs.google.com/spreadsheets/d/1k9gJfoNi7_TjM_N-KRJk7P5qNqVp92_x/view?usp=drive_link",
-    linkText: "Inspect audit spreadsheet",
-  },
-  {
-    category: "technical",
-    tag: "Structured Data",
-    title: "Custom JSON-LD Schema Markup Library",
-    description:
-      "Nested LegalService, MedicalProcedure, Organization, LocalBusiness, and FAQPage schemas with service areas and entity connections.",
-    href: "https://docs.google.com/document/d/1yPL0JH53JVQbRmFZpcaba_fFuYrImLnbu-Kv0wXPxo8/edit?usp=drive_link",
-    linkText: "View schema documentation",
-  },
-  {
-    category: "analytics",
-    tag: "Case Study",
-    title: "Holly Dental 12-Month SEO Case Study",
-    description:
-      "Technical improvements, digital PR, and Google Business Profile work that helped drive ranking growth and an 80% organic traffic share.",
-    href: "https://docs.google.com/document/d/12HV8b-zkf6Fn9bFiXVFdBPikZVydnWXuh2fHJ2y47mI/edit?usp=drive_link",
-    linkText: "Open case study",
-  },
-  {
-    category: "analytics",
-    tag: "GA4 Analytics",
-    title: "Holly Dental Traffic Acquisition",
-    description:
-      "A year-over-year GA4 channel comparison covering 22,660 total sessions, 18,107 organic search sessions, and referral growth.",
-    href: "https://drive.google.com/file/d/1ioMmLeeCZ3xBuPY_StLjS0sued74qS7C/view?usp=drive_link",
-    linkText: "View GA4 report",
-  },
-  {
-    category: "analytics",
-    tag: "Rank Tracking",
-    title: "Google & Bing Position Tracking",
-    description:
-      "More than 90 commercial dental keywords tracked across Preston and Blackburn, including top local rankings and Bing visibility gains.",
-    href: "https://drive.google.com/file/d/1RQWlHhjgIiIXz-So4DZcdaNmrOe5533Y/view?usp=drive_link",
-    linkText: "View rank tracker PDF",
-  },
-  {
-    category: "analytics",
-    tag: "Channel Analytics",
-    title: "AIWT Australia Organic Acquisition",
-    description:
-      "Period-over-period channel reporting for organic user growth, session duration, and branded versus non-branded search queries.",
-    href: "https://drive.google.com/file/d/1W_8Xmk_0Wa9ob9TvMKzBkqJfMtGny37S/view?usp=drive_link",
-    linkText: "View analytics PDF",
-  },
-  {
-    category: "content",
-    tag: "Legal SEO Content",
-    title: "Family Law Pillar Guide",
-    description:
-      "A search-intent-aligned Pennsylvania alimony guide with optimized metadata, statutory context, internal links, and a scannable structure.",
-    href: "https://docs.google.com/document/d/1UN1ThJLXEWr7F-OJt55O6FluPo7Ld7Cf/edit?usp=drive_link",
-    linkText: "Read content sample",
-  },
-  {
-    category: "content",
-    tag: "Content Operations",
-    title: "Multi-Channel Social & Content Calendar",
-    description:
-      "A publishing schedule and content bank aligning tutorials, product videos, and seasonal campaigns across social channels.",
-    href: "https://docs.google.com/spreadsheets/d/1RHDmh1kgKUXgJUwdmR6szF0ZeCi4jV1kcIsVKX6BE98/edit?usp=drive_link",
-    linkText: "Open content calendar",
-  },
-  {
-    category: "content",
-    tag: "AEO / GEO Strategy",
-    title: "AI Supporting Content Calendar",
-    description:
-      "A content gap audit and AI search editorial calendar mapping Texas family-law clusters, statutory hooks, and internal-link handoffs.",
-    href: "https://docs.google.com/spreadsheets/d/1aboWYNQ3h17UUkQjsQu7m-GcxtqqG2tc/edit?usp=drive_link",
-    linkText: "Inspect content calendar",
-  },
-];
-
-const schemas: Record<SchemaKey, string> = {
-  legal: `{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "LegalService",
-      "name": "Lancaster Law Group",
-      "areaServed": "Pennsylvania",
-      "knowsAbout": ["Family Law", "Divorce", "Alimony"]
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Michelle Cueva",
+    "jobTitle": "Search Engine Optimization Specialist",
+    "email": "mailto:michellejimenez05@gmail.com",
+    "url": "https://about.me/michellejimenez05",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Mandaue City",
+      "addressRegion": "Cebu",
+      "postalCode": "6014",
+      "addressCountry": "PH"
     },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "How long does alimony last in Pennsylvania?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The duration depends on the circumstances of the case."
-        }
-      }]
-    }
-  ]
-}`,
-  medical: `{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "MedicalProcedure",
-      "name": "Dental implant placement",
-      "procedureType": "Surgical",
-      "bodyLocation": "Jaw"
-    },
-    {
-      "@type": "HowTo",
-      "name": "Preparing for a dental implant consultation",
-      "step": [{
-        "@type": "HowToStep",
-        "name": "Bring your medical history",
-        "text": "Share current medicines and relevant health conditions."
-      }]
-    }
-  ]
-}`,
-  local: `{
-  "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "Dentist"],
-  "name": "Holly Dental",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Preston",
-    "addressCountry": "GB"
-  },
-  "areaServed": ["Preston", "Blackburn"],
-  "medicalSpecialty": "Dentistry"
-}`,
-};
-
-const experience = [
-  {
-    date: "June 2025 – Present",
-    title: "Associate SEO Specialist · Rocket Clicks",
-    description:
-      "Technical site audits, authority link building, AI-assisted family-law content, UX/CRO mockups, and localized Google Business Profile management.",
-  },
-  {
-    date: "Dec 2023 – June 2025",
-    title: "SEO Manager · The Creative Composite (UK)",
-    description:
-      "Led campaigns for UK dental practices across technical audits, redirect architecture, schema, keyword mapping, digital PR, and GA4/GSC reporting.",
-  },
-  {
-    date: "July 2018 – Present",
-    title: "Senior SEO Specialist · TekDrive",
-    description:
-      "Directed organic visibility programs, advised development teams on mobile experience and AMP, and carried out ongoing technical SEO audits.",
-  },
-  {
-    date: "July 2020 – Nov 2023",
-    title: "Senior SEO Specialist · GrowME Marketing (Canada)",
-    description:
-      "Delivered website audits, journalist and directory outreach, NAP consistency reviews, and monthly content briefs across industries.",
-  },
-  {
-    date: "Jan 2021 – Jan 2023",
-    title: "Senior SEO Specialist · Evolving Digital",
-    description:
-      "Handled high-intent keyword mapping, technical audits, and backlink quality reviews to protect client domains.",
-  },
-  {
-    date: "2011 – 2020",
-    title: "Search Engine Specialist · Springhill Marketing, AIWT, Exposure Ninja & The Webshowroom",
-    description:
-      "Built experience in schema repair, server diagnostics, international citations, Bing Webmaster Tools, and multi-niche keyword research.",
-  },
-];
-
-const skillGroups = [
-  {
-    title: "Technical & On-Page SEO",
-    skills: [
-      "Screaming Frog site crawls & audits",
-      "Core Web Vitals & page speed",
-      "Crawlability, indexation & XML sitemaps",
-      "Redirect mapping & canonicalization",
-      "Custom JSON-LD Schema.org markup",
-    ],
-  },
-  {
-    title: "Local SEO & Authority",
-    skills: [
-      "Google Business Profile optimization",
-      "NAP consistency & citation audits",
-      "Digital PR & journalist outreach",
-      "White-hat guest posting & link vetting",
-      "BrightLocal & citation building",
-    ],
-  },
-  {
-    title: "Analytics, Content & AI",
-    skills: [
-      "GA4, Search Console & Looker Studio",
-      "AgencyAnalytics, Accuranker & Authority Labs",
-      "Semrush, Ahrefs & Ubersuggest",
-      "Search intent mapping & content briefs",
-      "AEO / GEO & Claude workflows",
-    ],
-  },
-];
-
-const filters: { value: PortfolioCategory; label: string }[] = [
-  { value: "all", label: "All deliverables" },
-  { value: "technical", label: "Technical & schema" },
-  { value: "analytics", label: "Analytics & rankings" },
-  { value: "content", label: "Content & social" },
-];
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Michelle Cueva | Technical, Local & AI SEO Specialist" },
-      {
-        name: "description",
-        content:
-          "Explore Michelle Cueva's SEO portfolio, case studies, technical work, and 10+ years of international search experience.",
-      },
-      {
-        property: "og:title",
-        content: "Michelle Cueva | Technical, Local & AI SEO Specialist",
-      },
-      {
-        property: "og:description",
-        content:
-          "SEO case studies, technical work, and measurable organic growth across international markets.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
-});
-
-function Index() {
-  const [activeFilter, setActiveFilter] = useState<PortfolioCategory>("all");
-  const [activeSchema, setActiveSchema] = useState<SchemaKey>("legal");
-  const [copyMessage, setCopyMessage] = useState("");
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const copySchema = async () => {
-    try {
-      await navigator.clipboard.writeText(schemas[activeSchema]);
-      setCopyMessage("Copied to clipboard");
-    } catch {
-      setCopyMessage("Clipboard access is unavailable in this browser");
-    }
-  };
-
-  const visibleItems = portfolioItems.filter(
-    (item) => activeFilter === "all" || item.category === activeFilter,
-  );
-
-  return (
-    <div className="portfolio-shell">
-      <header className="site-header">
-        <div className="container nav-container">
-          <a className="brand" href="#top" onClick={() => setMenuOpen(false)}>
-            Michelle Cueva<span className="brand-dot">.</span>
-          </a>
-          <button
-            className="menu-toggle"
-            type="button"
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={menuOpen}
-            aria-controls="main-navigation"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-          <nav
-            className={`nav-links${menuOpen ? " is-open" : ""}`}
-            id="main-navigation"
-            aria-label="Main navigation"
-          >
-            {[
-              ["About", "about"],
-              ["Case study", "case-study"],
-              ["Work samples", "portfolio"],
-              ["Schema lab", "schema"],
-              ["Experience", "experience"],
-              ["Toolkit", "skills"],
-            ].map(([label, id]) => (
-              <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
-                {label}
-              </a>
-            ))}
-            <a
-              className="nav-contact"
-              href="#contact"
-              onClick={() => setMenuOpen(false)}
-            >
-              Contact
-            </a>
-          </nav>
-        </div>
-      </header>
-
-      <main id="top">
-        <section className="hero-section">
-          <div className="container hero-grid">
-            <div className="hero-content">
-              <span className="eyebrow">Technical · Local · AI Search</span>
-              <h1>Organic growth, built on data and technical precision.</h1>
-              <p className="hero-lead">
-                I’m Michelle Cueva, an SEO specialist with 10+ years of experience
-                helping businesses earn sustainable search visibility through
-                technical audits, local SEO, structured data, and thoughtful
-                content strategy.
-              </p>
-              <div className="hero-actions">
-                <a className="button button-primary" href="#portfolio">
-                  Explore my work <span aria-hidden="true">↗</span>
-                </a>
-                <a
-                  className="button button-secondary"
-                  href="https://docs.google.com/document/d/1TFpiNvqrYQhxClNXj5w0TzIekbJotc5b/edit?usp=sharing&ouid=115137720837463061106&rtpof=true&sd=true"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View full resume <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <div className="hero-meta">
-                <span className="availability-dot" />
-                <span>Mandaue City, Cebu, Philippines</span>
-                <span className="meta-divider" aria-hidden="true">/</span>
-                <span>Available for remote & consulting roles</span>
-              </div>
-            </div>
-
-            <aside className="impact-card" aria-label="Featured client impact">
-              <div className="impact-card-top">
-                <span className="impact-label">12-month impact</span>
-                <span className="client-label">Holly Dental · UK</span>
-              </div>
-              <div className="metrics-grid">
-                <div className="metric-card">
-                  <strong>+36%</strong>
-                  <span>Google keyword rankings</span>
-                </div>
-                <div className="metric-card">
-                  <strong>+109%</strong>
-                  <span>Bing search visibility</span>
-                </div>
-                <div className="metric-card">
-                  <strong>80%</strong>
-                  <span>Organic traffic share</span>
-                </div>
-                <div className="metric-card">
-                  <strong>107K</strong>
-                  <span>Tracked GA4 events</span>
-                </div>
-              </div>
-              <p className="impact-note">
-                Reached #1–#2 for high-intent local searches including Invisalign,
-                dental implants, and cosmetic dentistry in Preston.
-              </p>
-              <div className="impact-index"><span>01</span> / FEATURED RESULT</div>
-            </aside>
-          </div>
-          <div className="hero-bottom container">
-            <span>Independent SEO practice</span>
-            <span>01 — 08</span>
-          </div>
-        </section>
-
-        <section className="section about-section" id="about">
-          <div className="container about-grid">
-            <div className="about-bio">
-              <div className="about-intro">
-                <img
-                  className="about-avatar"
-                  src={profileAsset.url}
-                  alt="Michelle Cueva, Search Engine Optimization Specialist"
-                  width="148"
-                  height="148"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="eyebrow">A little about me</span>
-                <h2>Bridging technical search, local visibility, and AI optimization.</h2>
-              </div>
-              <p>
-                I’m an SEO specialist based in Cebu, Philippines, with more than a
-                decade of hands-on experience helping agencies and businesses in
-                the US, UK, Canada, and Australia earn sustainable organic traffic.
-              </p>
-              <p>
-                With a Bachelor’s degree in Information Technology from the
-                University of Cebu, I approach search from the ground up: finding
-                crawlability and indexation bottlenecks, building nested JSON-LD,
-                and planning high-intent content that turns searchers into leads.
-              </p>
-              <p>
-                I also develop Answer Engine Optimization (AEO) and Generative
-                Engine Optimization (GEO) workflows, helping brands stay visible
-                across classic search and AI-driven answer platforms.
-              </p>
-              <div className="about-highlights">
-                <div><strong>10+</strong><span>Years of experience</span></div>
-                <div><strong>4</strong><span>International markets</span></div>
-                <div><strong>B.S.</strong><span>Information Technology</span></div>
-              </div>
-            </div>
-
-            <aside className="work-card">
-              <div className="card-kicker">01 / APPROACH</div>
-              <h3>How I work</h3>
-              <ul className="approach-list">
-                <li>
-                  <span>01</span>
-                  <p><strong>Technical first</strong> — Start with clean architecture, strong Core Web Vitals, and reliable indexation.</p>
-                </li>
-                <li>
-                  <span>02</span>
-                  <p><strong>Entity & schema driven</strong> — Clarify brands, services, and local areas for search engines and AI.</p>
-                </li>
-                <li>
-                  <span>03</span>
-                  <p><strong>Locally focused</strong> — Improve business profiles, citations, and geo-targeted landing pages.</p>
-                </li>
-                <li>
-                  <span>04</span>
-                  <p><strong>Transparent reporting</strong> — Connect analytics and rankings to leads and meaningful outcomes.</p>
-                </li>
-              </ul>
-              <a
-                className="text-link"
-                href="https://about.me/michellejimenez05"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Visit my About.me profile <span aria-hidden="true">↗</span>
-              </a>
-            </aside>
-          </div>
-        </section>
-
-        <section className="section case-section" id="case-study">
-          <div className="container">
-            <div className="section-heading">
-              <span className="eyebrow">Featured growth campaign</span>
-              <h2>Holly Dental: a 12-month organic turnaround.</h2>
-              <p>Moving a UK private dental practice from paid ad dependency toward sustainable organic patient acquisition.</p>
-            </div>
-            <div className="case-grid">
-              <div className="case-strategy">
-                <div className="card-kicker">02 / STRATEGY & EXECUTION</div>
-                <h3>Building the foundation for lasting growth.</h3>
-                <ul className="strategy-list">
-                  <li><span>01</span><div><strong>Technical foundation</strong><p>Recurring crawls to resolve indexation, Core Web Vitals, and page-speed bottlenecks.</p></div></li>
-                  <li><span>02</span><div><strong>Structured data</strong><p>Custom JSON-LD deployed across key treatment pages to strengthen rich-result eligibility.</p></div></li>
-                  <li><span>03</span><div><strong>Local dominance</strong><p>Google Business Profile optimization, NAP consistency, localized posts, and review workflows.</p></div></li>
-                  <li><span>04</span><div><strong>Authority building</strong><p>Journalist outreach, niche guest posts, local citations, and unlinked mention reclamation.</p></div></li>
-                </ul>
-              </div>
-              <div className="performance-card">
-                <div className="card-kicker">03 / GA4 PERFORMANCE</div>
-                <h3>More of the right traffic.</h3>
-                <div className="table-wrap">
-                  <table>
-                    <thead><tr><th>Metric / channel</th><th>12-month result</th><th>YoY</th></tr></thead>
-                    <tbody>
-                      <tr><td>Total sessions</td><td>22,693</td><td className="positive">+9.0%</td></tr>
-                      <tr><td>Organic search</td><td>18,127 · 80% share</td><td className="positive">+16.2%</td></tr>
-                      <tr><td>Total users</td><td>17,091</td><td className="positive">+6.0%</td></tr>
-                      <tr><td>Engaged sessions</td><td>14,188 · 62.6%</td><td className="positive">+9.1%</td></tr>
-                      <tr><td>Referral traffic</td><td>189 sessions</td><td className="positive">+73.4%</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div className="case-links">
-                  <a href="https://docs.google.com/document/d/12HV8b-zkf6Fn9bFiXVFdBPikZVydnWXuh2fHJ2y47mI/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Full case study ↗</a>
-                  <a href="https://drive.google.com/file/d/1ioMmLeeCZ3xBuPY_StLjS0sued74qS7C/view?usp=drive_link" target="_blank" rel="noopener noreferrer">GA4 traffic report ↗</a>
-                  <a href="https://drive.google.com/file/d/1RQWlHhjgIiIXz-So4DZcdaNmrOe5533Y/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Position tracking report ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section portfolio-section" id="portfolio">
-          <div className="container">
-            <div className="section-heading section-heading-row">
-              <div>
-                <span className="eyebrow">Deliverables & proof of work</span>
-                <h2>Selected work.</h2>
-              </div>
-              <p>Client audits, analytics, schema architecture, and content deliverables.</p>
-            </div>
-            <div className="filter-bar" role="group" aria-label="Filter work samples">
-              {filters.map((filter) => (
-                <button
-                  className={`filter-button${activeFilter === filter.value ? " is-active" : ""}`}
-                  key={filter.value}
-                  type="button"
-                  aria-pressed={activeFilter === filter.value}
-                  onClick={() => setActiveFilter(filter.value)}
-                >
-                  {filter.label}
-                </button>
-              ))}
-            </div>
-            <div className="portfolio-grid" aria-live="polite">
-              {visibleItems.map((item, index) => (
-                <article className="project-card" key={item.title}>
-                  <div className="project-card-top"><span className="project-number">{String(index + 1).padStart(2, "0")}</span><span className="project-tag">{item.tag}</span></div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-link">
-                    {item.linkText} <span aria-hidden="true">↗</span>
-                  </a>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section schema-section" id="schema">
-          <div className="container">
-            <div className="section-heading">
-              <span className="eyebrow">Technical SEO & entity optimization</span>
-              <h2>Structured data, made practical.</h2>
-              <p>Production-minded Schema.org examples to clarify entities and support rich-result eligibility.</p>
-            </div>
-            <div className="schema-window">
-              <div className="schema-toolbar">
-                <div className="schema-tabs" role="tablist" aria-label="Schema examples">
-                  {([
-                    ["legal", "LegalService + FAQPage"],
-                    ["medical", "MedicalProcedure + HowTo"],
-                    ["local", "LocalBusiness + Dentist"],
-                  ] as [SchemaKey, string][]).map(([key, label]) => (
-                    <button
-                      key={key}
-                      className={`schema-tab${activeSchema === key ? " is-active" : ""}`}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeSchema === key}
-                      onClick={() => { setActiveSchema(key); setCopyMessage(""); }}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <button className="copy-button" type="button" onClick={copySchema}>
-                  {copyMessage === "Copied to clipboard" ? "Copied ✓" : "Copy JSON-LD"}
-                </button>
-              </div>
-              <pre className="code-block"><code>{schemas[activeSchema]}</code></pre>
-              <span className="copy-status" role="status">{copyMessage}</span>
-            </div>
-          </div>
-        </section>
-
-        <section className="section experience-section" id="experience">
-          <div className="container experience-layout">
-            <div className="experience-intro">
-              <span className="eyebrow">Career track record</span>
-              <h2>More than a decade in search.</h2>
-              <p>Hands-on experience with international teams and agencies across the US, UK, Canada, and Australia.</p>
-              <span className="experience-stamp">2011 <span>—</span> NOW</span>
-            </div>
-            <div className="timeline">
-              {experience.map((item) => (
-                <article className="timeline-item" key={item.title}>
-                  <div className="timeline-date">{item.date}</div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section skills-section" id="skills">
-          <div className="container">
-            <div className="section-heading section-heading-row">
-              <div><span className="eyebrow">Capabilities & stack</span><h2>The toolkit.</h2></div>
-              <p>A practical mix of technical depth, local expertise, and measurement.</p>
-            </div>
-            <div className="skills-grid">
-              {skillGroups.map((group, index) => (
-                <article className="skill-card" key={group.title}>
-                  <span className="card-kicker">0{index + 1} / SPECIALTY</span>
-                  <h3>{group.title}</h3>
-                  <ul>{group.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section contact-section" id="contact">
-          <div className="container contact-panel">
-            <div className="contact-copy">
-              <span className="eyebrow">Let’s work together</span>
-              <h2>Ready to grow your organic visibility?</h2>
-              <p>Reach out for technical SEO audits, local search management, schema implementation, or specialist roles.</p>
-            </div>
-            <div className="contact-actions">
-              <a className="button button-primary" href="mailto:michellejimenez05@gmail.com">Start a conversation <span aria-hidden="true">↗</span></a>
-              <a className="button button-secondary" href="https://about.me/michellejimenez05" target="_blank" rel="noopener noreferrer">About.me profile <span aria-hidden="true">↗</span></a>
-              <a className="contact-email" href="mailto:michellejimenez05@gmail.com">michellejimenez05@gmail.com</a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <div className="container footer-row">
-          <a className="brand" href="#top">Michelle Cueva<span className="brand-dot">.</span></a>
-          <p>© {new Date().getFullYear()} Michelle Cueva · Search Engine Optimization Specialist</p>
-          <a className="back-to-top" href="#top">Back to top ↑</a>
-        </div>
-      </footer>
+    "knowsAbout": [
+      "Technical SEO Audits",
+      "Local SEO & Google Business Profile",
+      "Schema.org JSON-LD Markup",
+      "Off-Page SEO & Link Building",
+      "Keyword Research & Search Intent Mapping",
+      "GA4 & Google Search Console Analytics",
+      "AI Search Optimization (AEO & GEO)"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#top" class="brand">Michelle Cueva<span class="dot">.</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#case-study">Case Study</a>
+        <a href="#portfolio">Work Samples</a>
+        <a href="#schema">Schema Lab</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Toolkit</a>
+        <a href="#contact" class="btn btn-sm">Contact</a>
+      </nav>
     </div>
-  );
-}
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Technical, Local &amp; AI Search Specialist</span>
+          <h1>Driving Measurable Organic Growth Through Data &amp; Technical Precision</h1>
+          <p class="lead">
+            Results-driven SEO Specialist with over 10 years of experience executing deep-dive technical audits, local search dominance, structured data implementation, and white-hat link acquisition across healthcare, legal, dental, and commercial sectors.
+          </p>
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn btn-primary">Explore Work Samples</a>
+            <a href="https://drive.google.com/file/d/1TFpiNvqrYQhxClNXj5w0TzIekbJotc5b/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View Full Resume</a>
+          </div>
+          <div class="hero-meta">
+            <span>Based in Mandaue City, Cebu, PH</span>
+            <span>&bull;</span>
+            <span>Available for Remote &amp; Consulting Roles</span>
+          </div>
+        </div>
+
+        <div class="hero-stats-card">
+          <div class="card-header">
+            <span class="status-pill">Featured 12-Month Impact</span>
+            <span class="muted">Holly Dental (UK)</span>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric">
+              <strong>+36%</strong>
+              <span>Google Keyword Rankings</span>
+            </div>
+            <div class="metric">
+              <strong>+109%</strong>
+              <span>Bing Search Visibility</span>
+            </div>
+            <div class="metric">
+              <strong>80%</strong>
+              <span>Organic Traffic Share</span>
+            </div>
+            <div class="metric">
+              <strong>107K</strong>
+              <span>Tracked GA4 Events (+6%)</span>
+            </div>
+          </div>
+          <p class="card-footnote">
+            Achieved #1–#2 rankings for high-intent local terms including <em>Invisalign Preston</em>, <em>Dental Implants Preston</em>, and <em>Cosmetic Dentist Preston</em>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Case Study -->
+    <section id="case-study" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Featured Growth Campaign</span>
+          <h2>Holly Dental: 12-Month Organic Turnaround</h2>
+          <p>Pivoting a UK private dental practice from paid ad dependency to sustainable organic patient acquisition.</p>
+        </div>
+
+        <div class="case-grid">
+          <div class="case-column">
+            <h3>Strategy &amp; Execution</h3>
+            <ul class="check-list">
+              <li><strong>Technical Foundation:</strong> Regular Screaming Frog and Ubersuggest crawls to fix indexation issues, Core Web Vitals, and page speed bottlenecks.</li>
+              <li><strong>Structured Data:</strong> Custom JSON-LD Schema markup deployed across core treatment pages to capture rich snippets.</li>
+              <li><strong>Local Dominance:</strong> Full Google Business Profile optimization, NAP consistency, weekly localized posts, and review management workflows.</li>
+              <li><strong>Authority Link Building:</strong> Journalist outreach via Qwoted, niche dental guest posts, local citations, and unlinked mention reclamation.</li>
+            </ul>
+          </div>
+
+          <div class="case-column">
+            <h3>GA4 &amp; Ranking Performance</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Metric / Channel</th>
+                    <th>12-Month Result</th>
+                    <th>YoY Growth</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Total Sessions</td>
+                    <td>22,693</td>
+                    <td class="pos">+9.0%</td>
+                  </tr>
+                  <tr>
+                    <td>Organic Search Sessions</td>
+                    <td>18,127 (80% share)</td>
+                    <td class="pos">+16.2%</td>
+                  </tr>
+                  <tr>
+                    <td>Total Users</td>
+                    <td>17,091</td>
+                    <td class="pos">+6.0%</td>
+                  </tr>
+                  <tr>
+                    <td>Engaged Sessions</td>
+                    <td>14,188 (62.6% rate)</td>
+                    <td class="pos">+9.1%</td>
+                  </tr>
+                  <tr>
+                    <td>Referral Traffic</td>
+                    <td>189 sessions</td>
+                    <td class="pos">+73.4%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="case-links">
+              <a href="https://docs.google.com/document/d/12HV8b-zkf6Fn9bFiXVFdBPikZVydnWXuh2fHJ2y47mI/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">Read Full Case Study &rarr;</a>
+              <a href="https://drive.google.com/file/d/1ioMmLeeCZ3xBuPY_StLjS0sued74qS7C/view?usp=drive_link" target="_blank" rel="noopener noreferrer">GA4 Traffic Report (PDF) &rarr;</a>
+              <a href="https://drive.google.com/file/d/1RQWlHhjgIiIXz-So4DZcdaNmrOe5533Y/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Position Tracking Report (PDF) &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Samples Grid -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Deliverables &amp; Proof of Work</span>
+          <h2>SEO Portfolio &amp; Work Samples</h2>
+          <p>Filter real client audits, analytics reports, schema architectures, and SEO content deliverables.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter portfolio samples">
+          <button class="filter-btn active" data-filter="all">All Deliverables</button>
+          <button class="filter-btn" data-filter="technical">Technical &amp; Schema</button>
+          <button class="filter-btn" data-filter="analytics">Analytics &amp; Rankings</button>
+          <button class="filter-btn" data-filter="content">Content &amp; Social</button>
+        </div>
+
+        <div class="cards-grid" id="portfolio-grid">
+          <article class="project-card" data-category="technical">
+            <div class="tag">Technical Audit</div>
+            <h3>Comprehensive Screaming Frog Site Audit</h3>
+            <p>Full-site crawl audit for Dr. Tracey Downtown Dental (Calgary) covering HTTPS security, 301/302/403 status codes, title tag length optimization, heading hierarchy, image compression (&gt;100KB), and schema gaps.</p>
+            <a href="https://docs.google.com/spreadsheets/d/1k9gJfoNi7_TjM_N-KRJk7P5qNqVp92_x/edit?usp=drive_link" target="_blank" rel="noopener noreferrer" class="card-link">Inspect Audit Spreadsheet &rarr;</a>
+          </article>
+
+          <article class="project-card" data-category="technical">
+            <div class="tag">Structured Data</div>
+            <h3>Custom JSON-LD Schema Markup Library</h3>
+            <p>Hand-coded nested JSON-LD schemas for LegalService, MedicalProcedure, Organization, LocalBusiness, and FAQPage entities with geographic service areas and Wikipedia entity linking.</p>
+            <a href="https://docs.google.com/document/d/1yPL0JH53JVQbRmFZpcaba_fFuYrImLnbu-Kv0wXPxo8/edit?usp=drive_link" target="_blank" rel="noopener noreferrer" class="card-link">View Schema Documentation &rarr;</a>
+          </article>
+
+          <article class="project-card" data-category="analytics">
+            <div class="tag">Case Study</div>
+            <h3>Holly Dental 12-Month SEO Case Study</h3>
+            <p>End-to-end breakdown of technical fixes, Qwoted digital PR link building, and GBP management that drove +36% Google ranking growth and 80% organic traffic share.</p>
+            <a href="https://docs.google.com/document/d/12HV8b-zkf6Fn9bFiXVFdBPikZVydnWXuh2fHJ2y47mI/edit?usp=drive_link" target="_blank" rel="noopener noreferrer" class="card-link">Open Case Study &rarr;</a>
+          </article>
+
+          <article class="project-card" data-category="analytics">
+            <div class="tag">GA4 Analytics</div>
+            <h3>Holly Dental 12-Month GA4 Traffic Acquisition</h3>
+            <p>Year-over-year GA4 channel comparison demonstrating 22,660 total sessions, 18,107 organic search sessions (+16.22%), and +73.39% growth in referral traffic.</p>
+            <a href="https://drive.google.com/file/d/1ioMmLeeCZ3xBuPY_StLjS0sued74qS7C/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="card-link">View GA4 Report &rarr;</a>
+          </article>
+
+          <article class="project-card" data-category="analytics">
+            <div class="tag">Rank Tracking</div>
+            <h3>Keyword Position Tracking (Google &amp; Bing)</h3>
+            <p>Tracked 90+ commercial dental keywords across Preston and Blackburn, documenting #1 rankings for private and cosmetic dentistry terms and +109% Bing visibility gains.</p>
+            <a href="https://drive.google.com/file/d/1RQWlHhjgIiIXz-So4DZcdaNmrOe5533Y/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="card-link">View Rank Tracker PDF &rarr;</a>
+          </article>
+
+          <article class="project-card" data-category="analytics">
+            <div class="tag">Channel Analytics</div>
+            <h3>AIWT Australia Organic Acquisition Report</h3>
+            <p>Period-over-period Google Analytics channel performance report tracking organic user growth (+5.16%), session duration, and branded vs. non-branded search queries.</p>
+            <a href="https://drive.google.com/file/d/1W_8Xmk_0Wa9ob9TvMKzBkqJfMtGny37S/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="card-link">View Analytics PDF &rarr;</a>
+          </article>
+
+          <article class="project-card" data-category="content">
+            <div class="tag">Legal SEO Content</div>
+            <h3>Family Law Pillar Guide (Lancaster Law Group)</h3>
+            <p>Search-intent-aligned legal guide on Pennsylvania alimony duration, complete with optimized metadata, statutory breakdown, internal linking anchors, and clear scannable structure.</p>
+            <a href="https://docs.google.com/document/d/1UN1ThJLXEWr7F-OJt55O6FluPo7Ld7Cf/edit?usp=drive_link" target="_blank" rel="noopener noreferrer" class="card-link">Read Content Sample &rarr;</a>
+          </article>
+
+          <article class="project-card" data-category="content">
+            <div class="tag">Content Operations</div>
+            <h3>Multi-Channel Social &amp; Content Calendar</h3>
+            <p>Structured publishing schedule and content bank for TTi Australia aligning blog tutorials, product videos, and seasonal promotional campaigns across Facebook and Twitter.</p>
+            <a href="https://docs.google.com/spreadsheets/d/1RHDmh1kgKUXgJUwdmR6szF0ZeCi4jV1kcIsVKX6BE98/edit?usp=drive_link" target="_blank" rel="noopener noreferrer" class="card-link">Open Content Calendar &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Schema Code Preview -->
+    <section id="schema" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Technical SEO &amp; Entity Optimization</span>
+          <h2>JSON-LD Structured Data Samples</h2>
+          <p>Production-ready Schema.org implementations written to strengthen entity disambiguation and rich result eligibility.</p>
+        </div>
+
+        <div class="schema-box">
+          <div class="schema-tabs">
+            <button class="tab-btn active" data-schema="legal">LegalService + FAQPage</button>
+            <button class="tab-btn" data-schema="medical">MedicalProcedure + HowTo</button>
+            <button class="tab-btn" data-schema="local">LocalBusiness + Dentist</button>
+            <button class="copy-btn" id="copy-schema">Copy JSON-LD</button>
+          </div>
+          <pre class="code-block"><code id="schema-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Career Track Record</span>
+          <h2>10+ Years of Search Experience</h2>
+          <p>Proven execution across international agencies in the US, UK, Canada, and Australia.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">June 2025 &ndash; Present</div>
+            <div class="timeline-content">
+              <h3>SEO Support Specialist &bull; Rocket Clicks</h3>
+              <p>Execute technical site audits, authority link building (BrightLocal, SirLinksAlot, LinksManagement), AI-assisted family law content production, UX/CRO website mockups, and localized Google Business Profile management.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">Dec 2023 &ndash; June 2025</div>
+            <div class="timeline-content">
+              <h3>SEO Manager &bull; The Creative Composite (UK)</h3>
+              <p>Led end-to-end SEO campaigns for UK dental practices. Managed technical audits, 301 redirect architecture, Schema.org implementation, keyword cannibalization mapping, Qwoted PR outreach, and GA4/GSC reporting.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">July 2018 &ndash; Present</div>
+            <div class="timeline-content">
+              <h3>Senior SEO Specialist &bull; TekDrive</h3>
+              <p>Directed core organic visibility campaigns, advised web development teams on mobile responsiveness and AMP during site builds, and executed ongoing technical SEO audits.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">July 2020 &ndash; Nov 2023</div>
+            <div class="timeline-content">
+              <h3>Senior SEO Specialist &bull; GrowME Marketing (Canada)</h3>
+              <p>Delivered comprehensive website audits, HARO and local directory link outreach, strict NAP consistency audits, and monthly content briefs for multi-industry clients.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">Jan 2021 &ndash; Jan 2023</div>
+            <div class="timeline-content">
+              <h3>Senior SEO Specialist &bull; Evolving Digital</h3>
+              <p>Conducted high-intent keyword mapping, technical site audits, and third-party backlink profile quality vetting to protect client domains from algorithmic penalties.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2011 &ndash; 2020</div>
+            <div class="timeline-content">
+              <h3>Search Engine Specialist &bull; Springhill Marketing, AIWT, Exposure Ninja &amp; The Webshowroom</h3>
+              <p>Built foundational expertise in manual schema repairs, server error diagnostics, international citation building, Bing Webmaster Tools optimization, and multi-niche keyword research.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Tools -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Capabilities &amp; Stack</span>
+          <h2>Core Competencies &amp; SEO Toolset</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Technical &amp; On-Page SEO</h3>
+            <ul>
+              <li>Screaming Frog Site Crawls &amp; Audits</li>
+              <li>Core Web Vitals &amp; Page Speed Optimization</li>
+              <li>Crawlability, Indexation &amp; XML Sitemaps</li>
+              <li>301 Redirect Mapping &amp; Canonicalization</li>
+              <li>Custom JSON-LD Schema.org Markup</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <h3>Local SEO &amp; Authority</h3>
+            <ul>
+              <li>Google Business Profile (GBP) Optimization</li>
+              <li>NAP Consistency &amp; Citation Audits</li>
+              <li>Digital PR &amp; Journalist Outreach (Qwoted / HARO)</li>
+              <li>White-Hat Guest Posting &amp; Link Vetting</li>
+              <li>BrightLocal &amp; Citation Building Group</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <h3>Analytics, Content &amp; AI</h3>
+            <ul>
+              <li>GA4, Google Search Console &amp; Looker Studio</li>
+              <li>AgencyAnalytics, Accuranker &amp; Authority Labs</li>
+              <li>Semrush, Ahrefs &amp; Ubersuggest</li>
+              <li>Search Intent Mapping &amp; Content Briefs</li>
+              <li>AI Search Optimization (AEO / GEO) &amp; Claude Workflows</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container contact-box">
+        <div>
+          <span class="eyebrow">Get In Touch</span>
+          <h2>Ready to Scale Your Organic Search Visibility?</h2>
+          <p>Reach out for technical SEO audits, local search management, schema implementation, or specialist SEO roles.</p>
+        </div>
+        <div class="contact-actions">
+          <a href="mailto:michellejimenez05@gmail.com" class="btn btn-primary">michellejimenez05@gmail.com</a>
+          <a href="https://about.me/michellejimenez05" target="_blank" rel="noopener noreferrer" class="btn btn-outline">about.me/michellejimenez05</a>
+          <a href="https://drive.google.com/file/d/1TFpiNvqrYQhxClNXj5w0TzIekbJotc5b/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Download Resume (DOCX)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>&copy; <span id="year"></span> Michelle Cueva &bull; Search Engine Optimization Specialist</p>
+      <p class="muted">B.S. in Information Technology &mdash; University of Cebu</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
